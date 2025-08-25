@@ -1,0 +1,105 @@
+<!Doctype HTML>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List</title>
+</head>
+
+<body>
+    <form id="form">
+        <input type="text" id="todo">
+        <button id="submit-btn">Add ToDo</button>
+    </form>
+    <div id="display"></div>
+    <script>
+        let todoInput = document.getElementById('todo');
+        const submitBtn = document.getElementById('submit-btn');
+        const form = document.getElementById('form');
+        const display = document.getElementById('display');
+        const todoList = [];
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            todo = todoInput.value.trim()
+            todoInput.value = ''
+            if (todo !== '') {
+                todoList.push(todo)
+                displayTodos(todoList);
+            }
+        })
+        function displayTodos(arr) {
+            display.innerHTML = ''
+            for (let index = 0; index < todoList.length; index++) {
+                const item = todoList[index]; // 3. Get the current item {
+                display.innerHTML +=
+                    `
+                    <div class='todo' data-index = '${index}'>
+                        <p class='todo-item'>${item}</p>
+                        <button class='edit-item'>Edit</button>
+                        <button class='delete-item'>Delete</button>
+                    </div>
+                `
+            }
+
+
+            const todoDivs = document.querySelectorAll('.todo')
+            todoDivs.forEach(function (item, index) {
+                item.addEventListener('click', function (event) {
+                    if (event.target.innerText === 'Delete') {
+                        confirm('Are you sure you want to delete this task?')
+                        removeTodo(index)
+
+                    }
+
+                    else if (event.target.innerText === 'Edit') {
+                        const edit = prompt('Enter the new todo')
+                        if (edit) {
+                            replaceTodo(index, edit)
+                        }
+                    }
+                })
+            })
+        }
+
+        function removeTodo(index) {
+            todoList.splice(index, 1)
+            displayTodos(todoList)
+
+        }
+
+        function replaceTodo(index, todo) {
+            todoList.splice(index, 1, todo);
+            displayTodos(todoList)
+        }
+
+        // const todoDivs = document.querySelectorAll('.todo')
+
+        todoDivs.forEach(function (item, index) {
+            item.addEventListener('click', function (event) {
+
+                if (event.target.className === 'delete-item') {
+                    const confirmDelete = confirm('Are you sure you want to delete this todo?')
+                    if (confirmDelete) {
+                        removeTodo(index)
+                    }
+                }
+
+                else if (event.target.className === 'edit-item') {
+                    const edit = prompt('Enter the new todo').trim()
+
+                    if (edit) {
+                        replaceTodo(index, edit)
+                    }
+
+                    else if (edit === '') {
+                        alert('Please try again')
+                    }
+                }
+            })
+        })
+
+    </script>
+</body>
+
+</html>
